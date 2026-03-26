@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.murat.avito.app-mergeDebugResources-87:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\murat\\.gradle\\caches\\transforms-4\\c3a5d7a0741bd6b722496c70573b0177\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

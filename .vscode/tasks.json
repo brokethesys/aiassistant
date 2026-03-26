@@ -1,0 +1,62 @@
+﻿{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Gradle: Assemble Debug",
+      "type": "shell",
+      "command": ".\\gradlew.bat :app:assembleDebug -x lint",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "ANDROID_HOME": "C:\\Users\\murat\\AppData\\Local\\Android\\Sdk",
+          "ANDROID_SDK_ROOT": "C:\\Users\\murat\\AppData\\Local\\Android\\Sdk",
+          "GRADLE_USER_HOME": "${workspaceFolder}\\.gradle-home"
+        }
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Gradle: Install Debug",
+      "type": "shell",
+      "command": ".\\gradlew.bat :app:installDebug",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "ANDROID_HOME": "C:\\Users\\murat\\AppData\\Local\\Android\\Sdk",
+          "ANDROID_SDK_ROOT": "C:\\Users\\murat\\AppData\\Local\\Android\\Sdk",
+          "GRADLE_USER_HOME": "${workspaceFolder}\\.gradle-home"
+        }
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ADB: Launch App",
+      "type": "shell",
+      "command": "& \"C:\\Users\\murat\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe\" shell am start -n com.murat.avito/.MainActivity",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "ADB: Logcat (App)",
+      "type": "shell",
+      "command": "& \"C:\\Users\\murat\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe\" logcat | Select-String \"com.murat.avito\"",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Android: Start Emulator (first AVD)",
+      "type": "shell",
+      "command": "$emu='C:\\Users\\murat\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe'; $name = & $emu -list-avds | Select-Object -First 1; if (-not $name) { throw 'Нет AVD. Создайте эмулятор в Android Studio Device Manager.' }; Start-Process -FilePath $emu -ArgumentList @('-avd', $name)",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
